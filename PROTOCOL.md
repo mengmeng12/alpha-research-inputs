@@ -1,35 +1,35 @@
-# 第一轮研究协议 · 2026-12-29
+# First-round study protocol · 2026-12-29
 
-各项目共用同一问题。相同的观测如何被不同表达保留或丢失？既定模型能提取多少预测价值？对手的反应、冲击和执行延迟又会消耗多少？分别报告这三个问题的证据。
+Each project addresses three questions separately. Which information survives a change in representation? How much predictive value can a fixed model extract? How much of that value remains after other traders respond, prices move and orders reach the market?
 
-## 边界
+## Scope and controls
 
-- 1989 年仅预热。1990–2009 年开发，开发内部按时间顺序拆分。2010–2017 年已看过，只在定义、超参数、模型选择规则和停止条件锁定后复核。2018–2025 年封存，2026 年不用于调参。第一轮只准开发期及独立合成样本。
-- 原始数据到训练输入只走 P1。单次交付包含版本、数据来源、键和覆盖检查。本地课程 ticker 只在本数据版内标识证券。历史成分、复权、退市与可交易性待验证。任何跨供应商复现需重新审核映射、可得日及授权。
-- 训练按完整时间截面扩窗。特征在决策时可得，训练标签在该次拟合前已到期，跨界目标置缺。插补、缩放、筛选和调参仅使用当时的训练数据。对照组比较锁定相同评价行，不能按未来极端收益删样本。计价缺失与零收益分开。
-- 先登记一项主比较、评价单位、成本假设、随机种子和失败条件。保留全部尝试及失败结果。开发试验只支持下一步设计。正式比较再预设最小实用改善、检验族与多重调整。按日期聚合差值并考虑时间依赖，股票行数不当作独立时间样本。
-- 交易实验以每单位多头名义的收益计量，每腿目标名义 1，计漂移后再平衡及首尾交易。单边 0/5/10/20 bp 情景分开，1 bp = 0.0001。合成单资产策略可另列单位和初末仓位。交易成本假设不能当作真实执行报价。
-- 公开内容限方法、代码、合成示例及审核后的汇总。原始文件、逐证券值、模型产物、密钥、机器路径与运行目录保留本地。公开仓库可独立复核合成实验，课程面板不随仓库分发。
+- Use 1989 only for warm-up. Split the 1990–2009 development period chronologically. The team has seen 2010–2017. Reserve it for review after freezing definitions, hyperparameters, selection rules and stopping criteria. Keep 2018–2025 sealed and exclude 2026 from tuning. Round one permits development data and independent simulations only.
+- P1 alone converts source files into shared research inputs. Each release records version, provenance, keys and coverage checks. Course tickers apply only to this data version. Historical constituents, adjustments, delistings and tradability remain unverified. Recheck identifiers, availability dates and permissions for each vendor replication.
+- Expand training windows by complete cross-sections. Features must be available at the decision time and training labels must mature before fitting. Leave targets missing across boundaries. Fit imputation, scaling, screening and tuning exclusively on training data. Score models on identical rows. Retain extreme future returns and distinguish missing prices from zero returns.
+- Specify one primary comparison, evaluation units, cost assumptions, seed and failure criteria before each run. Record every attempt and negative result. Use development evidence to design the next test. Before formal comparisons, specify the minimum useful gain, test family and multiplicity adjustment. Aggregate paired differences by date and account for serial dependence. Stock rows do not count as independent time periods.
+- For long–short tests, report returns per unit of long notional. Target one unit per leg, charge opening and liquidation trades and rebalance from drifted holdings. Report one-way costs of 0, 5, 10 and 20 bp separately. One bp equals 0.0001. Synthetic single-asset studies may specify their own units and boundary positions. Assumed fees do not establish executable prices.
+- Publish methods, code, synthetic examples and reviewed aggregates only. Keep source data, security-level values, model artifacts, credentials, machine paths and run directories local. Readers can reproduce synthetic studies without the private course panel.
 
-## 交叉审查
+## Cross-project review
 
-| 交接 | 检查 | 不通过时 |
+| Handoff | Check | Action if the check fails |
 |---|---|---|
-| P1 → P3/P4/P5 | 版本、唯一键、可得时点、单位、共同截面、跨界和缺失 | 暂停真实数据实验 |
-| P3 ↔ P4 | 同一目标内分别比较加删变量和重复列，区分条件信息与惩罚变化 | 不作不可替代性结论 |
-| P2 ↔ P5 | 区分事件前价格、信号可见价格、到达价格与可成交价格 | 不归因于交易速度 |
-| P5 ↔ P6 | 对齐起点和预测区间，分开真值、观测和估计，检查重聚合 | 只报告可识别的分段 |
-| 全组 → 总控 | 数据版本、频率、命令、基准、负结果、局限与下一项反证 | 不升级到复核 |
+| P1 → P3/P4/P5 | Version, key uniqueness, availability, units, matched cross-sections, boundaries and missingness | Pause historical experiments |
+| P3 ↔ P4 | Compare feature ablation and duplicate columns on the same target to isolate penalty effects | Withhold claims of unique information |
+| P2 ↔ P5 | Separate pre-event prices, observable signal prices, arrival quotes and executable prices | Withhold attribution to trading speed |
+| P5 ↔ P6 | Align origins and horizons, separate truth, observations and estimates, then check reaggregation | Report only identifiable segments |
+| All projects → director | Data version, frequency, commands, baselines, negative findings, limitations and next falsification test | Defer review-period evaluation |
 
-## 首次运行登记
+## First-run specifications
 
-2026-12-29，单次开发试验和合成检查。随机试验默认种子 42，各项在结果页列实际配置。无逐笔数据或真实策略验证，不做投资结论。
+Registered on 2026-12-29 for development and synthetic checks. Random experiments default to seed 42. Each results page records its configuration. These tests support no conclusions about live performance.
 
-| 组 | 第一项交付 | 判据 |
+| Project | First deliverable | Decision rule |
 |---|---|---|
-| P1 | 月度 V2 开发输入与分离标签 | 238 个形成月，分数和标签键唯一、时间有序，M 与既有汇总按月一致 |
-| P3 | 1990–1999 起始训练，2000–2009 按年初扩窗拟合。固定多项逻辑回归和浅层提升树，各自有无 F15。其余 44 项及 SD21 为对照 | 逐月同股 log loss 差，连续 6 个月分块 95% 区间。主看树模型，区间下界不为正则暂停。校准与模型差异为辅助 |
-| P4 | 先比较稀疏、稠密和纯噪声下 Ridge 与 Lasso，检查重复列惩罚不变性 | 相对零预测 MSE，报告筛选代价，不用模拟结论替代 F15 的真实剔除检验 |
-| P5 | 快慢 AR(1) 合成路径，等起始仓位，对比已知和错设衰减 | 报告配对效用差、换手与成本。区间跨零则保留不确定性 |
-| P2 | 合成报价因果匹配和延迟 | 未来扰动不改变过去，未知次序不强配，分开信号与执行价格 |
-| P6 | 直接复用 P5 的累计期望和噪声接口 | 无噪声段和一致，噪声下报分段误差和重聚合偏差。日度方向随先验改变则拒绝识别 |
+| P1 | Monthly V2 features and separate labels | Verify 238 formation months, unique keys, chronological order and monthly agreement with the V2 archive |
+| P3 | Start with 1990–1999 and refit each January in 2000–2009. Compare multinomial logistic regression and shallow boosted trees with and without F15, controlling for 44 other factors and SD21. | Use paired monthly log loss differences and a 95% interval with six-month blocks. The tree comparison is primary. Pause if its lower bound is at or below zero. Calibration and model contrasts are secondary. |
+| P4 | Compare Ridge and Lasso under sparse signals, dense signals and pure noise. Test penalty invariance under duplication. | Measure MSE relative to zero forecasts and report screening costs. A historical F15 ablation remains a separate test. |
+| P5 | Simulate fast and slow AR(1) paths with identical starting positions and compare known and misspecified decay | Report paired utility gaps, turnover and costs. Treat intervals spanning zero as inconclusive. |
+| P2 | Test causal quote matching and latency on synthetic events | Changing future quotes must leave past signals unchanged. Reject ambiguous orderings and separate signal prices from execution prices. |
+| P6 | Reuse P5’s cumulative expectations and noise interface | Recover noiseless segment sums. Report segment error and reaggregation bias under noise. Reject daily identification if changing priors reverses trades. |

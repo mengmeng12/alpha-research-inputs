@@ -1,18 +1,20 @@
-# P1 开发输入验收 · 2026-12-29
+# P1 · Development data validation
 
-**状态为本地开发交付通过。** 该检查验证输入一致性，尚未验证 F15 的组合价值。采用 FRE 7241 选定股票样本，1989 年仅作预热，1990 年 1 月至 2009 年 10 月共 238 个月末形成日，最晚退出日受 2009 年底约束。沿用 V2 的形成日集合，未为短期限补入最后两个月。
+**2026-12-29 · The local package passed the delivery checks.** These checks establish input consistency. F15’s value in a portfolio remains open.
 
-| 检查 | 开发期结果 |
+The selected FRE 7241 equity sample uses 1989 for warm-up. The 238 month-end formation dates run from January 1990 through October 2009. Exits must occur by the end of 2009. All horizons use the V2 calendar, which omits the final two formation months even for shorter horizons.
+
+| Check | Development result |
 |---|---|
-| 特征 | 127,148 行，45 个 V2 分数及 SD21，键唯一 |
-| 标签 | 1,017,184 行，8 个期限，逐期限键与特征一致 |
-| M 核对 | 238 个月的入场、退出、合格数及 F15 配对数均与原汇总一致，月度 Rank IC 最大绝对误差小于 2×10⁻¹⁶ |
-| 缺失 | M 缺价格 8 行，60 日跨界 725 行，SD21 缺 1,225 行。保留缺失 |
-| 测试 | 4 个合成测试通过。覆盖日期、价格缺失、跨界、特征时序、重复键和标签提前可用 |
+| Features | 127,148 rows with unique `date, ticker` keys, 45 V2 scores and SD21 |
+| Labels | 1,017,184 rows across 8 horizons. Each horizon matches the feature keys. |
+| Monthly reconciliation | Entry and exit dates, eligible counts and F15 pair counts matched the archived figures in all 238 months. Maximum absolute rank IC difference below 2 × 10⁻¹⁶. |
+| Missing observations | 8 monthly rows lacked prices, 725 targets at 60 days crossed the cutoff and 1,225 rows lacked SD21. All remain missing. |
+| Tests | 4 synthetic tests passed, covering dates, missing prices, split boundaries, feature timing, duplicate keys and premature label availability. |
 
-## 复核方法
+## Reproduce the checks
 
-使用 Python 3.11 以上及 NumPy、pandas、PyArrow。合成测试可单独运行。后两条命令需要已授权的 V2 归档和全新输出目录，变量指向本机私有目录。已有交付仅运行最后一条。
+Use Python 3.11 or later with NumPy, pandas and PyArrow. The synthetic tests run independently. Building requires authorized access to the V2 archive and a fresh output directory. Set the environment variables to private local paths. To verify an existing package, run only the final command.
 
 ```sh
 python -B -m unittest -v test_inputs
@@ -20,6 +22,10 @@ python -B inputs.py --source "$V2_SOURCE" --out "$DEV_PACKAGE"
 python -B inputs.py --verify --out "$DEV_PACKAGE"
 ```
 
-导入前核对审计清单、截至 2017 年的导出边界和三份输入的 SHA-256。价格按日期过滤到 2009 年末，仅载入开发分数，既有月度汇总仅取开发 F15 行核对。SD21 沿用 V2 F15 的完整窗口有效性掩码，先与原分数逐项核对负最大日收益，再计算 21 日样本标准差。标签以原收盘价计算简单收益，计价缺失与零收益分开。交付前重读文件检查校验和、行数、键及时点。详见[契约](CONTRACT.md)。
+Before import, the builder checks the audit manifest, the 2017 export boundary and SHA-256 checksums for three input files. It filters prices through December 2009, loads only development scores and uses the development F15 rows from the monthly summary for reconciliation.
 
-课程 ticker 仅在本版内有效。历史成员、复权、退市和实际可用时间待独立核实。此次未重算其余 44 项分数，未验证执行成本或复核期表现。P3 和 P4 应核对共同评价行，尤其避免删除缺失较多的列后改变样本。仅在拟合前使用已到期标签。
+SD21 uses the V2 F15 full-window validity mask. For each valid window, the builder verifies the negative maximum daily return against the stored score and calculates the 21-day sample standard deviation. Labels use simple close-to-close returns. A missing price leaves the return missing. The builder rereads the package to verify checksums, row counts, keys and timestamps. See the [data contract](CONTRACT.md).
+
+## Limits
+
+Historical membership, adjustments, delistings and actual availability times still need independent verification. Course tickers are version-specific. This check reused the other 44 scores and did not test execution costs or review-period performance. P3 and P4 must hold evaluation rows fixed when dropping sparse features and train only on labels available before fitting.

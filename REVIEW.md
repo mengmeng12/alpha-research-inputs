@@ -1,25 +1,25 @@
-# 第一次跨组审查 · 2026-12-29
+# First cross-project review · 2026-12-29
 
-**决议**　保留 F15 的原始失败记录。本轮开发样本未证明它能改善收益分组预测，暂停升级。其余合成试验用于核对方法与交接，未筛选可交易策略。六组共 27 项合成测试通过。
+**F15 stays in development.** The historical test did not establish a stable improvement in return classification. Retain the original negative findings. The synthetic studies tested methods and interfaces without selecting a trading strategy. All 27 synthetic tests passed.
 
-## 同样的数据能否提供额外信息？
+## Does a different representation add predictive value?
 
-P1 统一数据版本、时间边界和缺失规则。P3 在固定对照集上加删 F15。P4 检查复制一个已有变量会不会仅因正则化发生变化而改善模型。三项检查分别回答输入能否比较、模型是否受益、增益能否归因。确定性加工不增加原始数据相对于目标的互信息，但能改变有限模型利用信息的方式。
+P1 fixes the data version, time boundaries and missing-value rules. P3 adds and removes F15 against a fixed control set. P4 checks whether duplicating a variable changes predictions through regularization alone. These tests address comparability, predictive gain and attribution in turn. A deterministic transformation cannot increase the mutual information between the full input and the target, but it can change how much a particular model learns.
 
-- [P1 开发交接](RESULTS.md)的 238 个形成月与原记录吻合。SD21 和 F15 使用相同的可用窗口。P3 只消费这一包数据。
-- [P3 分布预测](https://github.com/mengmeng12/information-theoretic-alpha/blob/main/RESULTS.md)在 2000 年 1 月至 2009 年 10 月评分。控制其余 44 项与 SD21 后，树模型增益的 95% 区间为 [−0.00014493, 0.00027814] nats。逻辑回归也没有稳定改善。五档评分不能回答最大损失的幅度。
-- [P4 弱信号实验](https://github.com/mengmeng12/dynamic-alpha-combination/blob/main/RESULTS.md)复核了重复列的惩罚效应。若后续诊断 P3，先在标准化后将 SD21 替换为两份各除以 √2 的列，固定逻辑回归惩罚，事先约定数值容差。提升树用直接复制的列做对照。若假增益与原增益相当，暂停信息归因。该诊断尚未运行。
+- [P1 validation](RESULTS.md) reconciled all 238 formation months with the original study. SD21 and F15 share the same window and availability mask. P3 used only this package.
+- [P3 distribution forecasts](https://github.com/mengmeng12/information-theoretic-alpha/blob/main/RESULTS.md) covered January 2000 through October 2009. With the other 44 factors and SD21 held fixed, the 95% interval for the tree model’s gain was [−0.00014493, 0.00027814] nats. Logistic regression also showed no stable improvement. Five return classes cannot measure the size of a tail loss.
+- [P4 simulations](https://github.com/mengmeng12/dynamic-alpha-combination/blob/main/RESULTS.md) confirmed that duplication can change the penalty. For a future P3 diagnostic, standardize SD21 first, then replace it with two copies divided by √2. Fix the logistic regression penalty and set a numerical tolerance in advance. For trees, add an unscaled duplicate. If the duplicate produces a gain comparable to F15’s, suspend attribution to new information. P3 has yet to run this diagnostic.
 
-## 信息什么时候变成交易价值？
+## When can a trader capture the value of information?
 
-- [P2 合成事件](https://github.com/mengmeng12/microstructure-alpha/blob/main/RESULTS.md)把事件发生、看到信号、订单到达和退出分开。给定报价路径可观察到价格提前调整或下单太迟。对手反应速度由实验指定，无法据此识别现实中的策略。
-- [P5 持仓实验](https://github.com/mengmeng12/alpha-decay-modeling/blob/main/RESULTS.md)将零比例费下优化的持仓用于成本压力测试。单边 10 bp 下固定策略领先 6.84 bp 效用。先将比例费纳入优化，再判断这一优势是否保留。
-- [P6 分段恢复](https://github.com/mengmeng12/alpha-deconvolution/blob/main/RESULTS.md)直接读取 P5 合成接口。三个累计值不能确定二十个逐日方向。固定先验能降低此模拟的误差，但单边 10 bp 下仍应保留空仓基准。
+- [P2 synthetic events](https://github.com/mengmeng12/microstructure-alpha/blob/main/RESULTS.md) separate the event, signal visibility, arrival and exit. The paths illustrate both early repricing and late execution. The simulation specifies the other trader’s response time, leaving real market behavior unidentified.
+- [P5 holding policies](https://github.com/mengmeng12/alpha-decay-modeling/blob/main/RESULTS.md) stress-tested positions optimized at zero proportional fees. At 10 bp one way, a fixed position led by 6.84 bp of utility. Include proportional fees in the optimization before assessing whether this advantage persists.
+- [P6 segment recovery](https://github.com/mengmeng12/alpha-deconvolution/blob/main/RESULTS.md) imported the P5 generator. Three cumulative values leave the directions of individual daily trades undetermined. A fixed prior reduced error in the simulation. At 10 bp one way, cash still outperformed both methods.
 
-P2、P5、P6 都使用单边 bp。P2 的价差已含在成交报价内，逐笔实现成本不可直接移作日频输入。P5 用逐日持仓、完整协方差、模拟实现收益、冲击及持有成本。P6 用受限分段仓位、独立日风险与条件真值。两组效用不能直接排名。下一轮先用共同路径、仓位限制和评价函数复核。
+P2, P5 and P6 use one-way basis points. P2’s transaction quotes already include the spread. Recalibrate event-level costs before applying them at daily frequency. P5 uses daily holdings, full covariance, simulated realized returns, impact and carrying costs. P6 uses capped segment positions, independent daily risk and conditional means. The utility levels are not directly comparable. The next comparison needs shared paths, position limits and a common scoring function.
 
-## 后续研究建议
+## Next research questions
 
-把因子联盟的 Shapley 分摊和全池删除损失并列，与独立 Rank IC、条件分布改善和净效用分别记录。前者处理共享贡献，后者检验可替代性。先用合成冗余和协同案例检验归因方法，再考虑真实股票数据。真实市场的对手行为、拥挤和信息吸收仍待逐笔资料支持。
+Report Shapley allocations and the loss from dropping a factor from the full model alongside standalone rank IC, distributional gains and net utility. Shapley values allocate shared contributions. Removing a factor tests whether the remaining set can replace it. Validate attribution on synthetic redundancy and synergy examples before applying it to equities. Strategic behavior, crowding and price discovery still require event-level evidence.
 
-首轮未启动 2010–2017 复核，未访问封存数据。课程股票历史成分、复权、退市及时间覆盖待核实。新的时间样本到位前保留现有切分。
+The first round did not use 2010–2017 for review or access the sealed holdout. Historical constituents, adjustments, delistings and time coverage remain unverified. Retain the current split until additional time periods become available.

@@ -1,29 +1,31 @@
-# P1 · 共享研究输入与项目进度
+# Alpha Lab · Research Hub and Shared Inputs
 
-如何让所有因子实验使用相同的观测、决策时点和收益标签？
+How do we compare factors using the same observations, decision times and return labels?
 
-**2026-12-29 · 输入验收**　共享开发包已校验。238 个形成月，45 个原始因子与同窗波动率，8 个收益期限。
+**P1 input validation · 2026-12-29**
 
-[首轮结果与复现命令](RESULTS.md) · [跨组审查](https://github.com/mengmeng12/alpha-research-inputs/blob/main/REVIEW.md)
+The development panel covers 238 formation months. It includes 45 original factors, a 21-day volatility control and eight return horizons.
 
-[研究计划](PLAN.md) · [输入契约](https://github.com/mengmeng12/alpha-research-inputs/blob/main/CONTRACT.md) · [研究协议](https://github.com/mengmeng12/alpha-research-inputs/blob/main/PROTOCOL.md)
+[Results and reproduction steps](RESULTS.md) · [Research plan](PLAN.md) · [Cross-project review](REVIEW.md)
 
-## 六组进度
+[Data contract](CONTRACT.md) · [Study protocol](PROTOCOL.md)
 
-| 项目 | 问题 | 阶段 |
+## Project directory
+
+| Project | Research question | First round |
 |---|---|---|
-| [P1 共享研究输入与项目进度](https://github.com/mengmeng12/alpha-research-inputs) | 如何让所有因子实验使用相同的观测、决策时点和收益标签？ | 238 月交接通过 |
-| [P2 订单流与交易成本](https://github.com/mengmeng12/microstructure-alpha) | 同一笔订单的信息，在信号可见和交易执行之间还能保留多少？ | 两条合成报价路径 |
-| [P3 因子的条件信息](https://github.com/mengmeng12/information-theoretic-alpha) | 控制同窗口波动率后，极端上涨幅度还能帮助预测下一期收益分布吗？ | 开发期未证实 F15 增量 |
-| [P4 弱信号与因子组合](https://github.com/mengmeng12/dynamic-alpha-combination) | 删除单独表现弱的信号，会损失多少联合预测能力？ | 合成实验未分出优胜 |
-| [P5 信号衰减与持仓](https://github.com/mengmeng12/alpha-decay-modeling) | 当估错预测的有效期限，仓位、换手和净效用会如何变化？ | 合成持仓试验完成 |
-| [P6 多期限预测的可识别性](https://github.com/mengmeng12/alpha-deconvolution) | 只有三个累计预测时，哪些分段收益可以识别，哪些取决于先验？ | 三段可识别，逐日不可识别 |
+| [P1 Shared Inputs](https://github.com/mengmeng12/alpha-research-inputs) | How do we compare factors using the same observations, decision times and return labels? | [238 formation months reconciled](https://github.com/mengmeng12/alpha-research-inputs/blob/main/RESULTS.md) |
+| [P2 Market Microstructure and Execution](https://github.com/mengmeng12/microstructure-alpha) | How much of a price move can a trader capture after observing an order and waiting for execution? | [Two synthetic quote paths tested](https://github.com/mengmeng12/microstructure-alpha/blob/main/RESULTS.md) |
+| [P3 Information-Theoretic Alpha](https://github.com/mengmeng12/information-theoretic-alpha) | Does the largest daily gain predict the distribution of next month’s returns after controlling for volatility over the same window? | [No clear incremental gain from F15](https://github.com/mengmeng12/information-theoretic-alpha/blob/main/RESULTS.md) |
+| [P4 Dynamic Alpha Combination](https://github.com/mengmeng12/dynamic-alpha-combination) | When does screening out individually weak signals hurt a joint forecast? | [No clear winner between Ridge and Lasso](https://github.com/mengmeng12/dynamic-alpha-combination/blob/main/RESULTS.md) |
+| [P5 Alpha Decay and Portfolio Choice](https://github.com/mengmeng12/alpha-decay-modeling) | What happens to turnover and net utility when a trader misjudges how long a forecast will remain useful? | [Synthetic holding policies compared](https://github.com/mengmeng12/alpha-decay-modeling/blob/main/RESULTS.md) |
+| [P6 Multi-Horizon Alpha Deconvolution](https://github.com/mengmeng12/alpha-deconvolution) | Which parts of a daily return forecast can three cumulative forecasts identify? | [Three segment totals identified](https://github.com/mengmeng12/alpha-deconvolution/blob/main/RESULTS.md) |
 
-[原始因子研究](https://github.com/mengmeng12/alpha-factor-research) 继续独立维护。P1 在这里统一管理交接和验收。
+The [original factor study](https://github.com/mengmeng12/alpha-factor-research) maintains the factor definitions and validation history. P1 manages the shared data contract and acceptance checks here.
 
-## 本地复核
+## Run the tests
 
-本轮使用 Python 3.13.5，依赖版本见 [requirements.txt](requirements.txt)。代码和合成测试公开，授权的课程数据与本地交付包不公开。
+We used Python 3.13.5 with the versions in [requirements.txt](requirements.txt). The code and synthetic tests are public. The historical checks require an authorized local copy of the course data and the V2 archive.
 
 ```sh
 python -B -m unittest discover -v
