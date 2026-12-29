@@ -1,0 +1,12 @@
+# Local research material is private by default.
+*
+!/.gitignore
+!/*.md
+!/*.py
+!/*.toml
+!/*.txt
+.env*
+*.log
+*.pem
+*secret*
+*credential*
