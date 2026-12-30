@@ -2,6 +2,10 @@
 
 How do we compare factors using the same observations, decision times and return labels?
 
+**Round two · 2026-12-30**
+
+[Cross-project decisions](ROUND2_REVIEW.md) · [Shared protocol](ROUND2_PROTOCOL.md) · [Forecasting the size of short losses](ROUND2.md)
+
 **P1 input validation · 2026-12-29**
 
 The development panel covers 238 formation months. It includes 45 original factors, a 21-day volatility control and eight return horizons.
